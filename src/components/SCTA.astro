@@ -1,7 +1,7 @@
 ---
 const lines = [
-  ['L', 'e', 't<span class="sup">\'</span>', 's'],
-  ['R', 'o', 'c', 'k'],
+  ['S', 't', 'a', 'r', 't'],
+  ['a', ' ', 'P', 'r', 'o', 'j', 'e', 'c', 't'],
 ]
 ---
 
@@ -37,9 +37,20 @@ const lines = [
             </div>
           ))
         }
-        <a href="mailto:hello@wodniack.dev" class="s__cta__link">
-          hello@wodniack.dev
+        <p class="s__cta__tagline" style="text-align: center; font-size: 0.95rem; opacity: 0.8; margin-bottom: 1rem; line-height: 1.6;">
+          Have a project in mind?<br/>
+          I'm available for freelance work, custom development, and long-term collaboration.<br/>
+          Let's build something reliable.
+        </p>
+
+        <a href="mailto:dhanush.c.s.dev@gmail.com" class="s__cta__link s__cta__button">
+          Start a Project
         </a>
+
+        <div class="s__cta__contact">
+          <p>Dhanush C — Freelance Developer</p>
+          <p>+91-6362638287</p>
+        </div>
 
         <div class="s__cta__stars">
           <svg
@@ -775,22 +786,23 @@ const lines = [
 
       &__link {
         position: absolute;
-        top: calc(50% + var(--size) * 0.36);
+        top: calc(50% + var(--size) * 0.30);
         left: 50%;
         z-index: 3;
 
         display: block;
-        padding: 1em 1em 1em 2em;
+        padding: 0.8em 1em 0.8em 2em;
 
         background: color(secondary);
         opacity: 0;
         transform: translate3d(-50%, 1em, 0);
 
         color: color(primary);
-        font: 700 14px / 1 font-family(fraktion);
+        font: 700 12px / 1 font-family(fraktion);
         letter-spacing: 0.1em;
         text-decoration: none;
         text-transform: uppercase;
+        white-space: nowrap;
 
         transition:
           transform 0s linear 0.3s,
@@ -1110,6 +1122,28 @@ const lines = [
         transition:
           transform 0.6s ease(out-expo) 1s,
           opacity 0.3s ease(out-expo) 1s;
+      }
+
+      .s__cta__button {
+        display: inline-block;
+        padding: 1rem 2rem;
+        background-color: color(primary);
+        color: color(secondary);
+        text-decoration: none;
+        border-radius: 0.5rem;
+        font-weight: 600;
+        font-size: 1.1rem;
+        border: 2px solid color(primary);
+        white-space: nowrap;
+        overflow: visible;
+        transition: all 0.3s ease;
+
+        &:hover {
+          background-color: color(secondary);
+          color: color(primary);
+          transform: translate3d(-50%, 0, 0) translateY(-2px);
+          box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
       }
 
       .a-dots {

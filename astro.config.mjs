@@ -1,13 +1,26 @@
 import { defineConfig } from 'astro/config';
 import { fileURLToPath } from 'url';
 import path, { dirname } from 'path';
+import sitemap from '@astrojs/sitemap';
+import vercel from '@astrojs/vercel/static';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://public.wodniack.dev',
+  site: 'https://dhanu-digital.vercel.app',
+
+  output: 'static',
+  adapter: vercel({
+    webAnalytics: { enabled: true }
+  }),
+
+  integrations: [
+    sitemap()
+  ],
+
+  cacheDir: './Dhanu',
 
   scopedStyleStrategy: 'class',
 

@@ -19,3 +19,51 @@
 @import '/fonts/bigger-display.css';
 @import '/fonts/editorial-new.css';
 @import '/fonts/fraktion-mono.css';
+
+/* Hire section styles */
+.s-hire {
+  padding: 120px 0;
+  background-color: color(primary);
+  color: color(secondary);
+
+  &__container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  &__content {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  &__title {
+    font-size: clamp(2rem, 4vw, 3rem);
+    margin-bottom: 1.5rem;
+    font-weight: 700;
+  }
+
+  &__description {
+    font-size: 1.125rem;
+    line-height: 1.7;
+    margin-bottom: 2rem;
+    opacity: 0.9;
+  }
+
+  &__button {
+    display: inline-block;
+    padding: 1rem 2rem;
+    background-color: color(secondary);
+    color: color(primary);
+    text-decoration: none;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    }
+  }
+}

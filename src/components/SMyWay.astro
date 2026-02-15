@@ -1,62 +1,28 @@
 ---
-import { Image } from 'astro:assets'
-
 const frames = [
   {
-    caption: 'Generative art poster concept',
-    src: import('/src/assets/frames/art-1987.jpg'),
+    caption: 'Development Journey',
+    src: '/DhanushImages/work/gallery1.png',
   },
   {
-    caption: 'Generative art poster concept',
-    src: import('/src/assets/frames/art-dtyw.jpg'),
+    caption: 'Project Showcase',
+    src: '/DhanushImages/work/gallery2.png',
   },
   {
-    caption: 'Generative art poster concept',
-    src: import('/src/assets/frames/art-lines.jpg'),
+    caption: 'Code and Creativity',
+    src: '/DhanushImages/work/gallery3.png',
   },
   {
-    caption: 'My first FOTD on FWA  ♥ (2012)',
-    src: import('/src/assets/frames/first-fwa.jpg'),
+    caption: 'Learning and Growth',
+    src: '/DhanushImages/work/gallery4.png',
   },
   {
-    caption: 'Roaaaar!',
-    src: import('/src/assets/frames/roar.jpg'),
+    caption: 'Innovation in Action',
+    src: '/DhanushImages/work/gallery5.png',
   },
   {
-    caption: 'Early age (2006) desk setup ',
-    src: import('/src/assets/frames/setup-2006.jpg'),
-  },
-  {
-    caption: '2016 desk setup',
-    src: import('/src/assets/frames/setup-2016.jpg'),
-  },
-  {
-    caption: '2020 desk setup',
-    src: import('/src/assets/frames/setup-2020.jpg'),
-  },
-  {
-    caption: 'Waaark Creative Robots',
-    src: import('/src/assets/frames/waaark.png'),
-  },
-  {
-    caption: '2011 portfolio',
-    src: import('/src/assets/frames/portfolio-2011.jpg'),
-  },
-  {
-    caption: '2014 portfolio',
-    src: import('/src/assets/frames/portfolio-2014.jpg'),
-  },
-  {
-    caption: '2017 portfolio (never released)',
-    src: import('/src/assets/frames/portfolio-2017.jpg'),
-  },
-  {
-    caption: '2021 portfolio',
-    src: import('/src/assets/frames/portfolio-2021.jpg'),
-  },
-  {
-    caption: 'Legos ♥',
-    src: import('/src/assets/frames/legos.jpg'),
+    caption: 'Future Aspirations',
+    src: '/DhanushImages/work/gallery6.png',
   },
 ]
 ---
@@ -81,7 +47,12 @@ const frames = [
       frames.map((frame, index) => (
         <div class="a-object a-object--frame">
           <figure class="a__inner">
-            <Image src={frame.src} alt={frame.caption} class="a__img" />
+            <img
+              loading="lazy"
+              class="a__img"
+              src={frame.src}
+              alt={frame.caption}
+            />
             {/* <img
               loading="lazy"
               class="a__img"
@@ -118,10 +89,10 @@ const frames = [
     <div class="s__catcher__distorted-wrapper">
       <div class="s__catcher__distorted">
         <div class="s__catcher__text s__catcher__text--distorted">
-          Remember <br />
-          not to <br />
-          steal <br />
-          this
+          I approach development <br />
+          with a balance of <br />
+          structure and <br />
+          problem solving
         </div>
       </div><!-- .s__catcher__distorted -->
     </div><!-- .s__catcher__distorted-wrapper -->
@@ -129,10 +100,10 @@ const frames = [
     <div class="s__catcher__normal-wrapper">
       <div class="s__catcher__normal">
         <div class="s__catcher__text s__catcher__text--normal">
-          Remember <br />
-          not to <br />
-          steal <br />
-          this
+          I approach development <br />
+          with a balance of <br />
+          structure and <br />
+          problem solving
         </div>
       </div><!-- .s__catcher__normal -->
     </div><!-- .s__catcher__normal-wrapper -->

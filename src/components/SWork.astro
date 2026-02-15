@@ -1,102 +1,67 @@
 ---
 import AWork from './AWork.astro'
-import dummyVideo from '/src/assets/works/Dummy.mp4'
-
-const videos = await Astro.glob<{ default: any }>('/src/assets/works/*.mp4')
 
 // Yeah, this should probably be in a CMS or content file.
 // But it’s my site, and editing it in code is faster than setting up yet another headless something.
 // Sometimes "quick and dirty" wins. Don’t @ me.
 const info = {
-  Pen: {
-    title: 'CodePen',
-    site: 'https://codepen.io/wodniack',
+  WhereIsMyFlight: {
+    title: 'WhereIsMyFlight',
+    site: '#',
+    image: '/DhanushImages/projectimages/project1.png',
   },
-  Dummy1: {
-    title: 'Dummy Project 1',
-    site: 'https://wodniack.dev',
+  HealthWhisper: {
+    title: 'HealthWhisper',
+    site: 'https://github.com/Dhanushc22/HealthWhisper-',
+    image: '/DhanushImages/projectimages/HealthWhisper.png',
   },
-  Dummy2: {
-    title: 'Dummy Project 2',
-    site: 'https://wodniack.dev',
+  BinaryBox: {
+    title: 'BinaryBox',
+    site: 'https://github.com/Dhanushc22/BinaryBox',
+    image: '/DhanushImages/projectimages/BinaryBox.png',
   },
-  Dummy3: {
-    title: 'Dummy Project 3',
-    site: 'https://wodniack.dev',
+  Habithub: {
+    title: 'Habithub',
+    site: 'https://github.com/Dhanushc22/Habithub',
+    image: '/DhanushImages/projectimages/project1.png',
   },
-  Dummy4: {
-    title: 'Dummy Project 4',
-    site: 'https://wodniack.dev',
+  NueroSynk: {
+    title: 'NueroSynk',
+    site: 'https://github.com/Dhanushc22/NueroSynk',
+    image: '/DhanushImages/projectimages/project1.png',
   },
-  Dummy5: {
-    title: 'Dummy Project 5',
-    site: 'https://wodniack.dev',
-  },
-  Dummy6: {
-    title: 'Dummy Project 6',
-    site: 'https://wodniack.dev',
-  },
-  Dummy7: {
-    title: 'Dummy Project 7',
-    site: 'https://wodniack.dev',
-  },
-  Dummy8: {
-    title: 'Dummy Project 8',
-    site: 'https://wodniack.dev',
-  },
-  Dummy9: {
-    title: 'Dummy Project 9',
-    site: 'https://wodniack.dev',
-  },
-  Dummy10: {
-    title: 'Dummy Project 10',
-    site: 'https://wodniack.dev',
-  }
 }
 
 let projects = []
-let pens = []
 
-// I removed the video loops to keep the repo lightweight.
-// But this is where I normally fetch and assign the videos for each project in the portfolio.
-videos.forEach((video, index) => {
-  const src = video.default
+// Create projects with images
+const galleryImages = [
+  { title: 'Development Journey', image: '/DhanushImages/work/gallery1.png' },
+  { title: 'Project Showcase', image: '/DhanushImages/work/gallery2.png' },
+  { title: 'Code and Creativity', image: '/DhanushImages/work/gallery3.png' },
+  { title: 'Learning and Growth', image: '/DhanushImages/work/gallery4.png' },
+  { title: 'Innovation in Action', image: '/DhanushImages/work/gallery5.png' },
+  { title: 'Future Aspirations', image: '/DhanushImages/work/gallery6.png' },
+]
 
-  const key = src.split('-')[0].split('/').pop()
-  const project = info[key]
-  if (!project) return
-  const caption = project.title
-  const site = project.site
-
-  if (key === 'Pen') {
-    pens.push({
-      caption,
-      site,
-      src,
-    })
-  } else {
-    projects.push({
-      caption,
-      site,
-      src,
-    })
-  }
-})
-
-// Create dummy projects with 3 videos each
-for (let i = 1; i <= 14; i++) {
-  const key = `Dummy${i}`
+for (let key of ['WhereIsMyFlight', 'HealthWhisper', 'BinaryBox', 'Habithub', 'NueroSynk']) {
   const project = info[key]
   if (!project) continue
 
-  for (let j = 0; j < 4; j++) {
-    projects.push({
-      caption: `${project.title} - Video ${j + 1}`,
-      site: project.site,
-      src: dummyVideo
-    })
-  }
+  projects.push({
+    caption: project.title,
+    site: project.site,
+    src: project.image
+  })
 }
+
+galleryImages.forEach(gallery => {
+  projects.push({
+    caption: gallery.title,
+    site: '#',
+    src: gallery.image
+  })
+})
 
 function shuffle(array) {
   let currentIndex = array.length
@@ -113,19 +78,7 @@ function shuffle(array) {
 
 shuffle(projects)
 
-// Add pens in between projects regularly
-let works = []
-let chunkSize = Math.floor(projects.length / pens.length)
-let i = 0
-let j = 0
-while (i < projects.length) {
-  works.push(projects[i])
-  if (j < pens.length && (i + 1) % chunkSize === 0) {
-    works.push(pens[j])
-    j++
-  }
-  i++
-}
+let works = projects
 ---
 
 <section id="work" class="s-work" data-intersect>
@@ -139,6 +92,10 @@ while (i < projects.length) {
           <span class="s__title__letter js-letter">K</span>
         </span>
       </h2>
+
+      <p class="s__intro" style="text-align: center; max-width: 600px; margin: 1rem auto 2rem; font-size: 0.95rem; opacity: 0.8; line-height: 1.6;">
+        Selected freelance-style and personal projects showcasing real-world problem solving, performance, and clean design.
+      </p>
 
       <div class="s__scene js-scene">
         {
@@ -1036,7 +993,7 @@ while (i < projects.length) {
       width: 100%;
       height: 100%;
 
-      background: color(secondary);
+      background: #2d1b4e;
       transform: translate3d(0, calc(var(--scroll-progress) * -15%), 0);
 
       color: color(primary);

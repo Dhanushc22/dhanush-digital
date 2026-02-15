@@ -1,6 +1,6 @@
-# Antoine Wodniack – Portfolio (Open Source Edition)
+# Dhanush C – Portfolio
 
-Welcome to the public source of my personal portfolio – [wodniack.dev](https://wodniack.dev), built with [Astro](https://astro.build).
+Welcome to the public source of my personal portfolio – [dhanush-dev-space.vercel.app](https://dhanush-dev-space.vercel.app), built with Dhanu.
 
 This project performed far beyond my expectations and brought an overwhelming amount of positive feedback.
 Thanks for the love. ❤️
@@ -20,8 +20,8 @@ To run the project locally:
 
 ```bash
 # 1. Clone this repo
-git clone https://github.com/AntoineW/AW-2025-Portfolio.git
-cd wodniack-portfolio
+git clone https://github.com/Dhanushc22/dhanu-portfolio.git
+cd dhanu-portfolio
 
 # 2. Install dependencies
 npm install
